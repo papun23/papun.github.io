@@ -1,0 +1,242 @@
+<!--
+Simple single-file portfolio template
+How to use:
+1. Replace the placeholders: YOUR NAME, your-photo.jpg, project images, links.
+2. Replace FORM_ACTION with your Formspree / EmailJS / backend endpoint to receive contact messages.
+3. Save this file as index.html and open in a browser to preview.
+4. To deploy: push the file to a GitHub repo and enable GitHub Pages (or drag the folder to Netlify/Vercel).
+
+Sections included: Hero, About, Skills, Projects, Contact, Footer
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>YOUR NAME — Portfolio</title>
+  <meta name="description" content="Portfolio of YOUR NAME — Electronics & Communication Engineer. Projects: IoT, Robotics, Signal Processing, Full-stack demos." />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#7c3aed; --muted:#98a0b3; --glass: rgba(255,255,255,0.03);
+      --radius:14px; --maxw:1100px; --gap:20px; font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,#071122 0%, #071226 60%);color:#e6eef8;line-height:1.5}
+    .wrap{max-width:var(--maxw);margin:48px auto;padding:24px}
+
+    /* header */
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;border-radius:12px;background:transparent}
+    .logo{font-weight:700;letter-spacing:0.3px}
+    nav ul{list-style:none;padding:0;margin:0;display:flex;gap:12px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px}
+    nav a:hover{color:var(--accent)}
+
+    /* hero */
+    .hero{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:center;margin-top:20px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:28px;border-radius:var(--radius);box-shadow:0 6px 20px rgba(2,6,23,0.6)}
+    .headline{font-size:28px;margin:0 0 8px}
+    .sub{color:var(--muted);margin:0 0 18px}
+    .cta{display:flex;gap:12px}
+    .btn{padding:10px 14px;border-radius:10px;background:var(--accent);color:white;text-decoration:none;font-weight:600}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .profile{display:flex;flex-direction:column;gap:12px;align-items:center}
+    .photo{width:300px;height:300px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#3b82f6);display:block;overflow:hidden}
+    .photo img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* sections */
+    section{margin-top:28px}
+    h2{margin:0 0 12px;font-size:20px}
+    .columns{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+
+    /* skills */
+    .chips{display:flex;flex-wrap:wrap;gap:10px}
+    .chip{background:var(--glass);padding:8px 12px;border-radius:999px;color:var(--muted);font-weight:600;font-size:13px}
+
+    /* projects grid */
+    .projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .proj{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));border-radius:12px;padding:12px}
+    .proj img{width:100%;height:140px;object-fit:cover;border-radius:10px}
+    .proj h3{margin:10px 0 6px;font-size:16px}
+    .tech{font-size:12px;color:var(--muted)}
+    .proj-links{display:flex;gap:8px;margin-top:8px}
+    .small-btn{padding:8px 10px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.06);font-weight:600;color:var(--muted);text-decoration:none}
+
+    /* contact */
+    form{display:grid;gap:10px}
+    input,textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:10px;border-radius:8px;color:inherit}
+    textarea{min-height:120px;resize:vertical}
+
+    footer{margin-top:40px;padding:20px;text-align:center;color:var(--muted);font-size:13px}
+
+    /* responsiveness */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .projects-grid{grid-template-columns:repeat(2,1fr)}
+      .photo{width:260px;height:260px}
+    }
+    @media (max-width:660px){
+      nav ul{display:none}
+      header{padding:10px}
+      .projects-grid{grid-template-columns:1fr}
+      .wrap{padding:16px;margin:20px}
+      .photo{width:180px;height:180px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">YOUR NAME</div>
+      <nav>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="resume.pdf" download>Resume</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="card">
+          <p class="sub">Hi, I am</p>
+          <h1 class="headline">YOUR NAME</h1>
+          <p class="sub">Electronics & Communication Engineer — I build IoT projects, robotics prototypes, and signal-processing demos. I also make small web tools and hardware integrations.</p>
+          <div class="cta">
+            <a class="btn" href="#projects">View Projects</a>
+            <a class="btn ghost" href="#contact">Contact Me</a>
+          </div>
+
+          <section id="about" style="margin-top:20px">
+            <h2>About</h2>
+            <p style="color:var(--muted)">Short paragraph about you. Example: I graduated with a B.Tech in ECE from XYZ Institute. I enjoy building embedded systems, learning RF design, and coding full-stack apps. Interested in internships, research roles, and freelance gigs.</p>
+          </section>
+
+        </div>
+
+        <aside class="profile">
+          <div class="photo card">
+            <!-- Replace src with your photo or avatar -->
+            <img src="your-photo.jpg" alt="YOUR NAME photo" />
+          </div>
+          <div class="card" style="width:100%">
+            <h3 style="margin:0 0 8px">Quick Info</h3>
+            <p class="tech" style="margin:0 0 8px">Location — City, Country</p>
+            <p class="tech" style="margin:0 0 8px">Open to: Internships · Projects · Full-time</p>
+            <div style="display:flex;gap:8px;margin-top:10px">
+              <a class="small-btn" href="#projects">Projects</a>
+              <a class="small-btn" href="#contact">Hire</a>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="skills">
+        <div class="card">
+          <h2>Skills</h2>
+          <div class="chips" style="margin-top:12px">
+            <span class="chip">Embedded C</span>
+            <span class="chip">Arduino & Raspberry Pi</span>
+            <span class="chip">PCB Design (KiCad)</span>
+            <span class="chip">MATLAB</span>
+            <span class="chip">Verilog / VHDL</span>
+            <span class="chip">Python</span>
+            <span class="chip">HTML/CSS/JS</span>
+            <span class="chip">Signal Processing</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="card">
+          <h2>Selected Projects</h2>
+          <div class="projects-grid" style="margin-top:14px">
+            <article class="proj">
+              <img src="project1.jpg" alt="Project 1 screenshot">
+              <h3>IoT Smart Home</h3>
+              <p class="tech">ESP32 · MQTT · Firebase · Mobile app</p>
+              <p style="color:var(--muted);font-size:13px">A small IoT system to control home lights and monitor sensors with a mobile dashboard. Includes fallback local control.</p>
+              <div class="proj-links">
+                <a class="small-btn" href="#">Live Demo</a>
+                <a class="small-btn" href="#">Code</a>
+              </div>
+            </article>
+
+            <article class="proj">
+              <img src="project2.jpg" alt="Project 2 screenshot">
+              <h3>Line-Following Robot</h3>
+              <p class="tech">ATmega328 · PID · Motor Driver · Sensors</p>
+              <p style="color:var(--muted);font-size:13px">A robust line following robot with PID tuning and obstacle detection, used in college competitions.</p>
+              <div class="proj-links">
+                <a class="small-btn" href="#">Video</a>
+                <a class="small-btn" href="#">Code</a>
+              </div>
+            </article>
+
+            <article class="proj">
+              <img src="project3.jpg" alt="Project 3 screenshot">
+              <h3>Antenna Simulation</h3>
+              <p class="tech">CST · MATLAB · Antenna Design</p>
+              <p style="color:var(--muted);font-size:13px">Design and simulation of a compact patch antenna for ISM band with optimized gain and bandwidth.</p>
+              <div class="proj-links">
+                <a class="small-btn" href="#">Paper</a>
+                <a class="small-btn" href="#">Repo</a>
+              </div>
+            </article>
+
+          </div>
+
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="card">
+          <h2>Contact</h2>
+          <p style="color:var(--muted)">Want to work together? Send a message — I'll reply within a few days.</p>
+          <!-- Replace FORM_ACTION with your Formspree or EmailJS endpoint -->
+          <form action="FORM_ACTION" method="POST">
+            <label class="tech" for="name">Name</label>
+            <input id="name" name="name" required placeholder="Your name">
+
+            <label class="tech" for="email">Email</label>
+            <input id="email" name="email" type="email" required placeholder="your@email.com">
+
+            <label class="tech" for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Tell me about your project"></textarea>
+
+            <button class="btn" type="submit">Send message</button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div>Made with ❤️ — YOUR NAME · <a href="#" style="color:var(--muted);text-decoration:underline">GitHub</a> · <a href="#" style="color:var(--muted);text-decoration:underline">LinkedIn</a></div>
+    </footer>
+
+  </div>
+
+  <script>
+    // small niceties
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const href = a.getAttribute('href');
+        if(href.length>1){
+          e.preventDefault();
+          const el = document.querySelector(href);
+          if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      })
+    });
+  </script>
+</body>
+</html>
